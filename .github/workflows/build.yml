@@ -81,9 +81,13 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cd dist
-          cat SHA256SUMS-Windows >> SHA256SUMS
+          tr -d '\r' < SHA256SUMS-Windows >> SHA256SUMS
           sha256sum -c SHA256SUMS
           test "$(wc -l < SHA256SUMS)" -eq 4
+          test -s "QuietBar-${TAG#v}-Windows-x64.exe"
+          test -s "QuietBar-${TAG#v}-Windows-x64.zip"
+          test -s "QuietBar-${TAG#v}-macOS-universal.dmg"
+          test -s "QuietBar-${TAG#v}-macOS-universal.zip"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release already exists. Keeping its reviewed assets."
             exit 0
