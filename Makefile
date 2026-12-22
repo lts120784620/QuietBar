@@ -1,13 +1,13 @@
 .PHONY: build test package validate preview
 
 build:
-	./scripts/build.sh
+	./macOS/scripts/build.sh
 
 test:
-	./scripts/test.sh
+	./macOS/scripts/test.sh
 
 package: test build
-	./scripts/package.sh
+	./macOS/scripts/package.sh
 
 validate: build
 	.build/QuietBar.app/Contents/MacOS/QuietBar --validate
@@ -18,6 +18,6 @@ preview: build
 .PHONY: icon
 icon:
 	mkdir -p .build/QuietBar.iconset
-	xcrun swift scripts/Icon.swift
-	iconutil -c icns .build/QuietBar.iconset -o Resources/QuietBar.icns
+	xcrun swift macOS/scripts/Icon.swift
+	iconutil -c icns .build/QuietBar.iconset -o macOS/Resources/QuietBar.icns
 	cp .build/QuietBar.iconset/icon_128x128@2x.png docs/icon.png

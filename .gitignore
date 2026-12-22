@@ -8,3 +8,10 @@ xcuserdata/
 *.p12
 *.mobileprovision
 .env
+.vs/
+bin/
+obj/
+*.pdb
+*.exe
+*.user
+*.pfx
