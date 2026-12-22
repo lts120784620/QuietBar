@@ -6,7 +6,7 @@ if ($env:RELEASE_TAG -and $env:RELEASE_TAG -ne "v$version") { throw 'Version mis
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
 $csc = Join-Path $vs 'MSBuild\Current\Bin\Roslyn\csc.exe'
 $fx = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8"
-$sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\UnionMetadata\*\Windows.winmd" |
+$sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\UnionMetadata\10.0.*\Windows.winmd" |
     Sort-Object -Property { [version]$_.Directory.Name } -Descending | Select-Object -First 1
 if (!$sdk) { throw 'Windows SDK 10.0.18362 or later is required.' }
 $flags = @('/nologo','/langversion:latest','/platform:x64','/deterministic+','/optimize+','/debug-','/codepage:65001',

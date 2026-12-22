@@ -4,8 +4,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: QuietBar, macOS, Spotify versions and Mac chip / 版本与芯片
-      placeholder: QuietBar 1.0.0, macOS 15, Spotify 1.x, Apple M2
+      label: QuietBar, OS, Spotify versions and CPU / 版本与芯片
+      placeholder: QuietBar 1.1.0, Windows 11, Spotify 1.x, x64
     validations:
       required: true
   - type: dropdown

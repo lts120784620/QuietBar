@@ -13,7 +13,7 @@ namespace QuietBar
         {
             get
             {
-                int current = (int)Registry.GetValue(Path, "Language", 0);
+                int current = Registry.GetValue(Path, "Language", 0) as int? ?? 0;
                 return current >= 0 && current <= 2 ? current : 0;
             }
             set { Registry.SetValue(Path, "Language", value); }
