@@ -17,7 +17,8 @@ namespace QuietBar
             count++;
         }
 
-        static void Main()
+        [STAThread]
+        static void Main(string[] args)
         {
             Check(Detection.SpotifyApp(@"C:\Music\Spotify.exe"), "classic");
             Check(Detection.SpotifyApp("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"), "Store");
@@ -67,7 +68,22 @@ namespace QuietBar
             Check(!a.Muted && b.Muted, "pause");
             Check(recovery.Step(Playback.Ad, true, 14000, f => {}) == Status.NoAudio, "no local audio");
             Check(Preferences.Chinese(1) && !Preferences.Chinese(2), "language");
+            var extra = new Engine(new string[0], keys => { });
+            extra.StartTest(15000);
+            extra.Step(Playback.Music, true, 15000, visit);
+            extra.Step(Playback.Ad, true, 17000, visit);
+            Check(a.Muted && !extra.Testing, "ad starts during test");
+            extra.Step(Playback.Music, true, 18000, visit);
+            Check(!a.Muted && b.Muted, "recover from interrupted test");
+            extra.Step(Playback.Ad, true, 19000, visit);
+            extra.Step(Playback.Offline, true, 20000, f => { });
+            Check(extra.Pending, "remember disconnected device");
+            extra.Step(Playback.Idle, true, 21000, visit);
+            Check(!extra.Pending && !a.Muted, "restore reconnected device");
+            Check(Detection.Classify("Spotify Free", "Spotify Free", "", true, true) == Playback.Ad,
+                "generic uncredited active ad");
             Console.WriteLine("Passed " + count + " Windows checks");
+            if (args.Contains("--desktop")) Desktop.Smoke();
         }
     }
 }

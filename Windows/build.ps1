@@ -26,9 +26,13 @@ function Invoke-Checked([string]$file, [string[]]$options) {
     if (!$p.WaitForExit(45000)) { $p.Kill(); throw "Timeout in $file" }
     if ($p.ExitCode) { throw "$file failed ($($p.ExitCode))" }
 }
-& $csc @flags /target:exe /main:QuietBar.Tests /out:.build\Tests.exe @src Windows\Tests\Tests.cs
+& $csc @flags /target:exe /main:QuietBar.Tests /out:.build\Tests.exe @src Windows\Tests\Tests.cs Windows\Tests\Desktop.cs
 if ($LASTEXITCODE) { throw 'Test compilation failed' }
-& .\.build\Tests.exe
+if ($Smoke -and $env:GITHUB_ACTIONS -eq 'true') {
+    & .\.build\Tests.exe --desktop
+} else {
+    & .\.build\Tests.exe
+}
 if ($LASTEXITCODE) { throw 'Tests failed' }
 & $csc @flags /target:winexe /win32icon:Windows\QuietBar.ico /out:.build\win\QuietBar.exe @src
 if ($LASTEXITCODE) { throw 'Compilation failed' }

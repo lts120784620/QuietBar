@@ -13,13 +13,13 @@ namespace QuietBar
 
         public Playback Read(long now)
         {
-            bool installedProcess = false;
+            bool foundProcess = false;
             string caption = "";
             foreach (var p in Process.GetProcessesByName("Spotify"))
             {
                 using (p)
                 {
-                    installedProcess = true;
+                    foundProcess = true;
                     try
                     {
                         var name = p.MainWindowTitle;
@@ -29,7 +29,7 @@ namespace QuietBar
                     catch (System.ComponentModel.Win32Exception) { }
                 }
             }
-            if (!installedProcess) { manager = null; return Playback.Offline; }
+            if (!foundProcess) { manager = null; return Playback.Offline; }
 
             string title = "", artist = "";
             bool? playing = null;
@@ -63,8 +63,7 @@ namespace QuietBar
                 }
             }
             bool active = false;
-            if (playing == false || (string.IsNullOrWhiteSpace(title) &&
-                caption.Equals("Spotify Free", StringComparison.OrdinalIgnoreCase)))
+            if (playing == false || caption.Equals("Spotify Free", StringComparison.OrdinalIgnoreCase))
                 Audio.Visit(channel => active |= channel.Active);
             return Detection.Classify(caption, title, artist, playing, active);
         }

@@ -45,7 +45,7 @@ namespace QuietBar
             if (title.Length > 0 && credited) return Playback.Music;
             if (caption.Contains(" - ") || caption.Contains(" — ") || caption.Contains(" – "))
                 return Playback.Music;
-            if (audioActive && title.Length == 0 &&
+            if (audioActive && (title.Length == 0 || title.Equals("Spotify Free", StringComparison.OrdinalIgnoreCase)) &&
                 caption.Equals("Spotify Free", StringComparison.OrdinalIgnoreCase)) return Playback.Ad;
             if (playing == true && title.Length > 0) return Playback.Music;
             if (!audioActive && playing != true) return Playback.Idle;

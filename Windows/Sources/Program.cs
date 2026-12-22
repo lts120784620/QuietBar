@@ -233,7 +233,14 @@ namespace QuietBar
         }
 
         void Present() { Show(); WindowState = FormWindowState.Normal; Activate(); }
-        void Toggle() { monitoring = !monitoring; tryTest = false; Translate(); Poll(); }
+        void Toggle()
+        {
+            monitoring = !monitoring;
+            tryTest = false;
+            pause.Text = monitoring ? T("Pause and restore", "暂停并恢复音量") : T("Enable auto mute", "启用自动静音");
+            menu.Items[4].Text = pause.Text;
+            Poll();
+        }
         void Test() { if (test.Enabled) { tryTest = true; Poll(); } }
 
         internal void Start(EventWaitHandle signal, bool quiet)
