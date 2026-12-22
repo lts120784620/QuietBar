@@ -1,0 +1,59 @@
+name: Build QuietBar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test and build universal DMG and ZIP
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: make package
+      - name: Store checksummed packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: QuietBar-macOS
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: QuietBar-macOS
+          path: dist
+      - name: Prepare draft for maintainer review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists. Keeping its reviewed assets."
+            exit 0
+          fi
+          gh release create "$TAG" --verify-tag --draft --title "QuietBar $TAG" \
+            --notes "Universal macOS 13+ build. Ad-hoc signed, not notarized. Read README.md before installing." \
+            ./*.dmg ./*.zip SHA256SUMS

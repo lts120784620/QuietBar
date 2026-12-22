@@ -1,0 +1,28 @@
+name: Bug report / 报告问题
+description: Report a reproducible QuietBar problem / 描述可复现的问题
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: QuietBar, macOS, Spotify versions and Mac chip / 版本与芯片
+      placeholder: QuietBar 1.0.0, macOS 15, Spotify 1.x, Apple M2
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 相关功能
+      options:
+        - Setup and permissions / 引导和权限
+        - Detection and volume / 广告识别与音量
+        - Login items / 登录启动
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected result and actual result / 复现步骤、预期与实际结果
+      description: Include the menu status and mute test result. Omit account details and listening history. 请注明菜单状态和静音测试结果，勿上传账号或播放记录。
+    validations:
+      required: true

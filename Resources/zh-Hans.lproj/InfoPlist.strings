@@ -1,0 +1,1 @@
+"NSAppleEventsUsageDescription" = "QuietBar 需要读取播放状态和曲目标识，以便在广告时静音，音乐恢复时还原 Spotify 音量。";
